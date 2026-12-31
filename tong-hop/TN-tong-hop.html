@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="Trang tổng hợp - LaTeX Theme and Related Topics">
 <meta name="tth-che-do" content="xuat-ban">
-<title>KIỂM TRA GIỮA KÌ II</title>
+<title>Đề thi thử tốt nghiệp của các trường</title>
 <style>:root{--m:#85CED1;--m2:#75B5B8;--m-chu:#213334;--m-dam:#497173;--m-nhat:#EDF8F8;--m-vien:#CEEBED;--nen:#EEF5F5;--vien:#D5E3E4;--chu:#1E1A1B;--nhat:#5E6767}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -374,6 +374,23 @@ button.tron:focus-visible,summary:focus-visible,a:focus-visible{outline:3px soli
 .m-bang.xem.hep .ten{grid-column:2/-1}.m-bang.xem.hep.khong-stt .ten{grid-column:1/-1}
 .m-bang.xem.hep .n:first-child{grid-column-start:2}.m-bang.xem.hep.khong-stt .n:first-child{grid-column-start:1}
 .m-bang.xem.hep .b-dau .cot-ten{display:none}
+/* "Nút màu có biểu tượng" (TTH.nutDac): nút trên trang đưa lên giống hệt lúc chỉnh sửa, thay cho kiểu nút riêng của mẫu */
+@media screen{
+  .nut-dac.xem .n:not(.trong){background:var(--c);color:#fff;box-shadow:none;padding:8px 12px;border-radius:2pt;font-size:.9em;font-weight:600;text-decoration:none}
+  .nut-dac.xem a.n:hover{background:var(--c);color:#fff;filter:brightness(1.1);transform:translateY(-1px);text-decoration:none}
+  .nut-dac.xem .n .bt{display:inline}
+  .m-chia-doi.nut-dac.xem .n:before{content:none}
+  .m-chia-doi.nut-dac.xem .nut,.m-lo-trinh.nut-dac.xem .nut{gap:6px;margin-left:0}
+  .m-bang.nut-dac.xem .n:not(.trong){padding:0 4px}.m-bang.nut-dac.xem .n .chu-nut{text-decoration:none}
+  .m-vo.nut-dac.xem .nut{gap:0 8px}
+  .m-vo.nut-dac.xem .n:not(.trong){height:28px;margin:2px 0;padding:0 10px;font:600 .82em/1 "Segoe UI",Roboto,Arial,sans-serif}
+  .m-bang-den.nut-dac.xem{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+  .m-bang-den.nut-dac.xem .bai{align-content:flex-start}
+  .m-bang-den.nut-dac.xem .nut{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));margin-left:0}
+  .m-bang-den.nut-dac.xem .n:not(.trong){box-shadow:0 0 0 1px rgba(244,246,242,.3);padding:8px 5px;min-height:38px;white-space:normal;text-align:center;line-height:1.2}
+}
+@media screen and (min-width:1090px){.m-bang-den.nut-dac.xem[style*="--k:5"] .nut{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (max-width:760px){.m-bang-den.nut-dac.xem .nut{grid-template-columns:repeat(2,minmax(0,1fr))}.m-bang-den.nut-dac.xem .n:not(.trong){min-height:42px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{
   .ml-ben,.ph-chon,.g-dk,.lt-tien .nhe,.v-chon,.bd-mang{display:none}
@@ -388,12 +405,12 @@ button.tron:focus-visible,summary:focus-visible,a:focus-visible{outline:3px soli
 <script id="du-lieu-trang" type="application/json">
 {
  "v": 1,
- "tieu_de": "KIỂM TRA GIỮA KÌ II",
+ "tieu_de": "Đề thi thử tốt nghiệp của các trường",
  "phu_de": "Đăng ký ứng dụng tạo ra website, mã LaTeX, Beamer trình chiếu, Word nhắn 0947306694",
  "ghi_chu": "",
  "chan_trang": "Lê Nam - 0947 306 694",
  "cap_nhat": "2026-12-31",
- "mau": "#85CED1",
+ "mau": "#85ced1",
  "kieu": "bang-den",
  "stt": true,
  "tab_moi": true,
@@ -403,7 +420,7 @@ button.tron:focus-visible,summary:focus-visible,a:focus-visible{outline:3px soli
    "k": "bai-giang",
    "nhan": "Bài giảng",
    "bt": "📖",
-   "mau": "#1C7378",
+   "mau": "#1c7378",
    "hien": true
   },
   {
@@ -417,14 +434,14 @@ button.tron:focus-visible,summary:focus-visible,a:focus-visible{outline:3px soli
    "k": "lam-bai",
    "nhan": "Làm bài",
    "bt": "✏️",
-   "mau": "#BA3A2C",
+   "mau": "#ba3a2c",
    "hien": true
   },
   {
    "k": "trinh-chieu",
    "nhan": "Trình chiếu",
    "bt": "🖥️",
-   "mau": "#8D3567",
+   "mau": "#8d3567",
    "hien": true
   },
   {
@@ -2036,6 +2053,8 @@ TTH.demLuot = function(){
   }
   goi(daDem ? 'get' : 'hit', 1);
 };
+/* nút màu đặc có biểu tượng (giống lúc chỉnh sửa) hay nút theo kiểu riêng của mẫu; chưa chọn thì mẫu Bảng đen dùng nút màu */
+TTH.nutDac = function(){ var v = TTH.D.nut_dac; return typeof v === 'boolean' ? v : TTH.D.kieu === 'bang-den'; };
 TTH.nutHien = function(){ return (TTH.D.nut || []).filter(function(n){ return n.hien !== false; }); };
 /* một nút liên kết; gon: chỉ hiện biểu tượng (chữ vẫn có cho trình đọc màn hình) */
 TTH.taoNut = function(n, m, gon){
@@ -2088,7 +2107,7 @@ TTH.ve = function(){
     el('p', {'class': 'ghi', 'data-f': 'ghi_chu', 'data-goi-y': 'Ghi chú cho học sinh', text: D.ghi_chu || ''})));
   var ds = el('main', {id: 'ds', 'class': 'khung ds ' + (mau ? 'm-' + D.kieu + ' ' : '') +
     (mau && !TTH.sua ? 'xem' : D.kieu === 'the' ? 'kieu-the' : 'kieu-danh-sach') +
-    (D.stt === false ? ' khong-stt' : ''), style: '--k:' + Math.max(1, dsNut.length)});
+    (mau && TTH.nutDac() ? ' nut-dac' : '') + (D.stt === false ? ' khong-stt' : ''), style: '--k:' + Math.max(1, dsNut.length)});
   var chan = el('footer', {'class': 'chan khung'},
     el('span', {'data-f': 'chan_trang', 'data-goi-y': 'Chân trang', text: D.chan_trang || ''}),
     el('span', {'class': 'phai'}, el('span', {'class': 'luot', hidden: true, 'aria-live': 'polite'}),
